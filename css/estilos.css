@@ -101,7 +101,7 @@ summary { cursor: pointer; padding: 4px 0; }
 .tabla .pendiente { color: #b5aea5; }
 .tabla .lugar { font-size: .82rem; color: var(--suave); }
 
-.mapa { height: 380px; border-radius: 12px; border: 1px solid var(--linea); background: #e8e4dc; }
+.mapa { height: 380px; border-radius: 12px; border: 1px solid var(--linea); background: #e3edf2; }
 .leaflet-popup-content { font: 13px/1.4 system-ui, sans-serif; }
 
 .buscador { padding: 8px 12px; border: 1px solid var(--linea); border-radius: 10px; width: 200px; margin-bottom: 10px; }

@@ -194,7 +194,7 @@
       tbody.appendChild(tr);
     }
     window.Mapa.pintar(filas.filter((f) => f.numero && f.lugares.length));
-    if (seleccionado) window.Mapa.resaltar(seleccionado);
+    if (seleccionado) window.Mapa.resaltar(seleccionado, false);
   }
 
   function pintarPedrea() {
