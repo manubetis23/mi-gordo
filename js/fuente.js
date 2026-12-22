@@ -85,5 +85,28 @@
     return null;
   }
 
-  root.Fuente = { urlOficial, parseOficial, intentarDirecto };
+  // Dónde se ha vendido cada premio grande: data/lugares.json  { "46081": ["Madrid", "Manises (Valencia)"] }
+  async function lugaresCompartidos() {
+    const urls = [`https://api.github.com/repos/${REPO}/contents/data/lugares.json?ref=main&_=${Date.now()}`];
+    if (location.protocol.startsWith('http')) urls.unshift('data/lugares.json?_=' + Date.now());
+    for (const u of urls) {
+      try {
+        const r = await conTiempo(u, u.includes('api.github') ? { headers: { Accept: 'application/vnd.github.raw+json' } } : {});
+        if (!r.ok) continue;
+        const d = JSON.parse(await r.text());
+        const out = {};
+        for (const [num, lista] of Object.entries(d)) {
+          out[String(num).padStart(5, '0')] = (lista || []).map((s) => {
+            if (typeof s !== 'string') return s;
+            const m = s.match(/^(.*?)\s*\((.*)\)\s*$/);
+            return m ? { localidad: m[1], provincia: m[2] } : { localidad: s, provincia: s };
+          });
+        }
+        return out;
+      } catch {}
+    }
+    return null;
+  }
+
+  root.Fuente = { urlOficial, parseOficial, intentarDirecto, lugaresCompartidos };
 })(window);

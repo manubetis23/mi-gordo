@@ -261,7 +261,10 @@
   const CLAVE_OFICIAL = 'oficial.v1';
   const CLAVE_LUGARES = 'lugares.v1';
   let directo = cargar(CLAVE_OFICIAL, null); // { ...resultados, hora }
-  lugares = cargar(CLAVE_LUGARES, {});
+  const lugaresPropios = cargar(CLAVE_LUGARES, {});
+  let lugaresWeb = {};
+  const mezclarLugares = () => { lugares = { ...lugaresWeb, ...lugaresPropios }; };
+  mezclarLugares();
 
   function combinar() {
     const base = { primero: null, segundo: null, tercero: null, cuartos: [], quintos: [], pedrea: [] };
@@ -319,20 +322,24 @@
     const actual = (lugares[numero] || []).map((l) => [l.localidad, l.provincia].filter(Boolean).join(' (') + (l.provincia ? ')' : '')).join('; ');
     const t = prompt(`¿Dónde se ha vendido el ${numero}?\nEscribe localidades separadas por punto y coma. Ej.: Madrid; Sabiñánigo (Huesca)`, actual);
     if (t === null) return;
-    lugares[numero] = t.split(';').map((s) => s.trim()).filter(Boolean).map((s) => {
+    lugaresPropios[numero] = t.split(';').map((s) => s.trim()).filter(Boolean).map((s) => {
       const m = s.match(/^(.*?)\s*\((.*)\)\s*$/);
       return m ? { localidad: m[1], provincia: m[2] } : { localidad: s };
     });
-    localStorage.setItem(CLAVE_LUGARES, JSON.stringify(lugares));
-    pintarPremios();
+    if (!lugaresPropios[numero].length) delete lugaresPropios[numero];
+    localStorage.setItem(CLAVE_LUGARES, JSON.stringify(lugaresPropios));
+    mezclarLugares(); pintarPremios();
   }, true);
 
-  let ultimaComprobacion = 0, enCurso = false;
+  let ultimaComprobacion = 0, enCurso = false, ultimaLugares = 0;
+  // Los lugares cambian poco: se miran cada 2 minutos para no gastar consultas.
+  const cadaTanto = () => { if (Date.now() - ultimaLugares < 120000) return null; ultimaLugares = Date.now(); return window.Fuente.lugaresCompartidos(); };
   async function actualizar() {
     if (enCurso) return;
     enCurso = true;
     try {
-      const r = await window.Fuente.intentarDirecto();
+      const [r, lw] = await Promise.all([window.Fuente.intentarDirecto(), cadaTanto()]);
+      if (lw && JSON.stringify(lw) !== JSON.stringify(lugaresWeb)) { lugaresWeb = lw; mezclarLugares(); pintarPremios(); }
       if (r && (!directo || r.total !== directo.total || (r.hora && r.hora !== directo.hora))) {
         aplicarOficial(r, 'automáticamente');
         document.body.classList.remove('nuevo-dato'); void document.body.offsetWidth; document.body.classList.add('nuevo-dato');
