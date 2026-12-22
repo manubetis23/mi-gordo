@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis décimos · Lotería de Navidad</title>
+  <meta name="description" content="Guarda todos tus décimos una vez y mira en directo cuáles tienen premio y cuánto cobras en total.">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <h1>Mis décimos <span>Lotería de Navidad 2026</span></h1>
+      <div class="estado" id="estado"><span class="punto"></span><span id="estado-texto">Cargando…</span></div>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="resumen" id="resumen" aria-live="polite">
+      <div class="tarjeta destacada"><small>Cobras en total</small><strong id="r-bruto">0 €</strong><em id="r-neto"></em></div>
+      <div class="tarjeta"><small>Décimos premiados</small><strong id="r-premiados">0 de 0</strong></div>
+      <div class="tarjeta"><small>Has jugado</small><strong id="r-jugado">0 €</strong></div>
+      <div class="tarjeta"><small>Balance</small><strong id="r-balance">0 €</strong></div>
+    </section>
+
+    <section class="bloque actualizar" id="actualizar">
+      <h2>Actualizar resultados</h2>
+      <p class="ayuda" id="act-estado">La web intenta leer la lista oficial sola cada minuto. Si tu navegador no lo permite, hazlo en 3 toques:</p>
+      <ol class="pasos">
+        <li><a class="boton" id="b-oficial" target="_blank" rel="noopener">1. Abrir lista oficial</a></li>
+        <li>2. En esa pestaña: seleccionar todo y copiar</li>
+        <li><button class="boton principal" id="b-pegar" type="button">3. Pegar aquí</button></li>
+      </ol>
+      <textarea id="f-pegar" rows="2" placeholder="Si el botón Pegar no funciona, mantén pulsado aquí y pega"></textarea>
+      <p class="aviso" id="act-msg" aria-live="polite"></p>
+    </section>
+
+    <section class="bloque">
+      <h2>Añadir décimo</h2>
+      <form id="form" class="formulario" autocomplete="off">
+        <label class="campo numero">Número
+          <input id="f-numero" inputmode="numeric" maxlength="5" placeholder="00000" required>
+        </label>
+        <div class="campo">Cómo lo juegas
+          <div class="segmentos" role="radiogroup">
+            <label><input type="radio" name="modo" value="decimo" checked><span>Décimos</span></label>
+            <label><input type="radio" name="modo" value="participacion"><span>Participación</span></label>
+          </div>
+        </div>
+        <label class="campo solo-decimo">Cantidad
+          <span class="contador">
+            <button type="button" data-paso="-0.5" aria-label="Menos">−</button>
+            <input id="f-cantidad" type="number" min="0.1" step="0.1" value="1">
+            <button type="button" data-paso="0.5" aria-label="Más">+</button>
+          </span>
+          <small>0,5 = medio décimo compartido</small>
+        </label>
+        <label class="campo solo-participacion" hidden>Juegas (€)
+          <input id="f-juega" type="number" min="0.1" step="0.1" value="4">
+          <small>Lo que juega la papeleta</small>
+        </label>
+        <label class="campo solo-participacion" hidden>Pagaste (€)
+          <input id="f-pagado" type="number" min="0" step="0.1" value="5">
+        </label>
+        <label class="campo">Nota <input id="f-etiqueta" maxlength="40" placeholder="Trabajo, peña, familia…"></label>
+        <button class="boton principal" type="submit">Añadir</button>
+      </form>
+      <details class="varios">
+        <summary>Añadir muchos números de golpe</summary>
+        <p>Pega o escribe números separados por espacios, comas o saltos de línea. Se añaden como un décimo entero cada uno.</p>
+        <textarea id="f-varios" rows="3" placeholder="12345, 06789, 54321"></textarea>
+        <button class="boton" id="b-varios" type="button">Añadir todos</button>
+      </details>
+    </section>
+
+    <section class="bloque">
+      <div class="titulo-bloque">
+        <h2>Tus décimos</h2>
+        <div class="filtros" role="tablist">
+          <button class="activo" data-filtro="todos">Todos</button>
+          <button data-filtro="premiados">Premiados</button>
+          <button data-filtro="sin">Sin premio</button>
+        </div>
+      </div>
+      <div id="lista" class="lista"></div>
+      <p class="vacio" id="vacio">Todavía no has guardado ningún décimo. Se quedan guardados en este navegador, no hace falta registrarse.</p>
+    </section>
+
+    <section class="bloque columnas">
+      <div>
+        <h2>Premios grandes</h2>
+        <p class="ayuda">Toca un premio para verlo en el mapa. Toca "Vendido en" para escribir dónde se ha vendido (lo dicen en la tele y en las noticias).</p>
+        <table class="tabla" id="tabla-premios">
+          <thead><tr><th>Premio</th><th>Número</th><th>Por décimo</th><th class="lugar-col">Vendido en</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div>
+        <h2>Mapa de premios</h2>
+        <div id="mapa" class="mapa"></div>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2>Pedrea <small id="pedrea-cuenta"></small></h2>
+      <p class="ayuda">1.794 números con 100 € por décimo. La lista se va rellenando según salen.</p>
+      <input id="pedrea-buscar" class="buscador" inputmode="numeric" placeholder="Buscar en la pedrea…">
+      <div id="pedrea" class="pedrea"></div>
+    </section>
+
+    <section class="bloque">
+      <details>
+        <summary><strong>Plan B: meter los premios a mano</strong></summary>
+        <p>Si las fuentes en directo fallaran, escribe aquí los números que vayan saliendo en la tele. Con el 1º, 2º y 3º ya se calculan aproximaciones, centenas, terminaciones y reintegro.</p>
+        <form id="manual" class="manual">
+          <label>1º <input name="primero" inputmode="numeric" maxlength="5"></label>
+          <label>2º <input name="segundo" inputmode="numeric" maxlength="5"></label>
+          <label>3º <input name="tercero" inputmode="numeric" maxlength="5"></label>
+          <label>4º <input name="cuarto1" inputmode="numeric" maxlength="5"></label>
+          <label>4º <input name="cuarto2" inputmode="numeric" maxlength="5"></label>
+          <label class="ancho">5º (separados por comas) <input name="quintos"></label>
+          <label class="ancho">Pedrea (separados por comas) <input name="pedrea"></label>
+          <button class="boton" type="submit">Guardar</button>
+          <button class="boton" type="button" id="manual-borrar">Borrar</button>
+        </form>
+      </details>
+      <details>
+        <summary><strong>Copia de seguridad</strong></summary>
+        <p>Tus décimos solo viven en este navegador. Descárgalos para pasarlos a otro móvil u ordenador.</p>
+        <button class="boton" id="b-exportar" type="button">Descargar copia</button>
+        <label class="boton">Cargar copia <input id="b-importar" type="file" accept="application/json" hidden></label>
+      </details>
+    </section>
+  </main>
+
+  <footer class="pie contenedor">
+    <p>Datos: lista provisional oficial de Loterías y Apuestas del Estado. Comprueba siempre tu décimo en la lista oficial de Loterías y Apuestas del Estado antes de cobrarlo. Los premios de más de 40.000 € por décimo tienen una retención del 20 % sobre lo que excede.</p>
+    <p id="actualizado"></p>
+  </footer>
+
+  <template id="t-decimo">
+    <article class="decimo">
+      <div class="num"></div>
+      <div class="info"><div class="modo"></div><div class="conceptos"></div></div>
+      <div class="cobro"><strong></strong><small></small></div>
+      <div class="acciones">
+        <button class="editar" aria-label="Editar">✎</button>
+        <button class="borrar" aria-label="Borrar">✕</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/premios.js"></script>
+  <script src="js/fuente.js"></script>
+  <script src="js/mapa.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
