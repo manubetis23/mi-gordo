@@ -49,21 +49,34 @@ def git(*args):
     return subprocess.run(['git', *args], capture_output=True, text=True)
 
 
+def sincronizar():
+    """Deja la copia local igual que GitHub (esta carpeta solo se usa para publicar)."""
+    git('rebase', '--abort')
+    git('merge', '--abort')
+    git('fetch', 'origin', 'main')
+    git('checkout', '-f', 'main')
+    git('reset', '--hard', 'origin/main')
+
+
 def publicar(datos):
-    SALIDA.write_text(json.dumps(datos, ensure_ascii=False))
-    git('add', str(SALIDA))
-    if git('diff', '--cached', '--quiet').returncode == 0:
-        return 'sin cambios'
-    git('commit', '-m', f"Resultados: {datos['total']} premios")
-    p = git('push')
-    if p.returncode != 0:
-        git('pull', '--rebase')
-        p = git('push')
-    return 'subido' if p.returncode == 0 else 'ERROR al subir: ' + p.stderr.strip()[:200]
+    ultimo = ''
+    for _ in range(3):
+        sincronizar()
+        SALIDA.write_text(json.dumps(datos, ensure_ascii=False))
+        git('add', str(SALIDA))
+        if git('diff', '--cached', '--quiet').returncode == 0:
+            return 'sin cambios'
+        git('commit', '-m', f"Resultados: {datos['total']} premios")
+        p = git('push', 'origin', 'HEAD:main')
+        if p.returncode == 0:
+            return 'subido'
+        ultimo = p.stderr.strip()[:200]
+        time.sleep(2)
+    return 'ERROR al subir: ' + ultimo
 
 
 def main():
-    git('pull', '--rebase')
+    sincronizar()
     print('Listo. Copia la lista oficial (Cmd+A, Cmd+C) cuando quieras actualizar:')
     print(' ', LISTA)
     subprocess.run(['open', LISTA])
