@@ -1,15 +1,292 @@
 {
-  "46081": [
-    {"localidad": "Madrid", "lat": 40.4237, "lon": -3.6899},
-    {"localidad": "Jerez de la Frontera", "provincia": "Cádiz", "lat": 36.6817, "lon": -6.1377},
-    {"localidad": "Logroño", "provincia": "La Rioja", "lat": 42.4661, "lon": -2.4397},
-    {"localidad": "Manises", "provincia": "Valencia", "lat": 39.4930, "lon": -0.4621},
-    {"localidad": "Barcelona", "lat": 41.3826, "lon": 2.1771},
-    {"localidad": "Zaragoza", "lat": 41.6916, "lon": -0.9101}
-  ],
-  "94529": [
-    {"localidad": "Murcia", "lat": 37.9348, "lon": -1.1131},
-    {"localidad": "Cartagena", "provincia": "Murcia", "lat": 37.6155, "lon": -0.9875},
-    {"localidad": "Mazarrón", "provincia": "Murcia", "lat": 37.5984, "lon": -1.3152}
-  ]
+ "46081": [
+  {
+   "localidad": "Barcelona",
+   "provincia": "Barcelona",
+   "lat": 41.3826,
+   "lon": 2.1771
+  },
+  {
+   "localidad": "Jerez de la Frontera",
+   "provincia": "Cádiz",
+   "lat": 36.6817,
+   "lon": -6.1377
+  },
+  {
+   "localidad": "Logroño",
+   "provincia": "La Rioja",
+   "lat": 42.4661,
+   "lon": -2.4397
+  },
+  {
+   "localidad": "Madrid",
+   "provincia": "Madrid",
+   "lat": 40.4237,
+   "lon": -3.6899
+  },
+  {
+   "localidad": "Manises",
+   "provincia": "Valencia",
+   "lat": 39.493,
+   "lon": -0.4621
+  },
+  {
+   "localidad": "Zaragoza",
+   "provincia": "Zaragoza",
+   "lat": 41.6916,
+   "lon": -0.9101
+  }
+ ],
+ "54028": [
+  {
+   "localidad": "Reus",
+   "provincia": "Tarragona",
+   "lat": 41.1556,
+   "lon": 1.1076
+  },
+  {
+   "localidad": "Ripollet",
+   "provincia": "Barcelona",
+   "lat": 41.4993,
+   "lon": 2.1573
+  }
+ ],
+ "68127": [
+  {
+   "localidad": "Madrid",
+   "provincia": "Madrid",
+   "lat": 40.4237,
+   "lon": -3.6899
+  },
+  {
+   "localidad": "Ourense",
+   "provincia": "Ourense",
+   "lat": 42.3439,
+   "lon": -7.8572
+  }
+ ],
+ "80438": [
+  {
+   "localidad": "Baza",
+   "provincia": "Granada",
+   "lat": 37.4282,
+   "lon": -2.8475
+  }
+ ],
+ "91256": [
+  {
+   "localidad": "Arroyo de la Encomienda",
+   "provincia": "Valladolid",
+   "lat": 41.6211,
+   "lon": -4.781
+  },
+  {
+   "localidad": "Ourense",
+   "provincia": "Ourense",
+   "lat": 42.3439,
+   "lon": -7.8572
+  }
+ ],
+ "94529": [
+  {
+   "localidad": "Antequera",
+   "provincia": "Málaga",
+   "lat": 37.0184,
+   "lon": -4.5597
+  },
+  {
+   "localidad": "Bilbao",
+   "provincia": "Bizkaia",
+   "lat": 43.263,
+   "lon": -2.935
+  },
+  {
+   "localidad": "Cabezón de la Sal",
+   "provincia": "Cantabria",
+   "lat": 43.3081,
+   "lon": -4.2359
+  },
+  {
+   "localidad": "O Carballiño",
+   "provincia": "Ourense",
+   "lat": 42.4467,
+   "lon": -8.0651
+  },
+  {
+   "localidad": "Cartagena",
+   "provincia": "Murcia",
+   "lat": 37.6155,
+   "lon": -0.9875
+  },
+  {
+   "localidad": "Cuenca",
+   "provincia": "Cuenca",
+   "lat": 40.0661,
+   "lon": -2.1314
+  },
+  {
+   "localidad": "Córdoba",
+   "provincia": "Córdoba",
+   "lat": 37.8846,
+   "lon": -4.776
+  },
+  {
+   "localidad": "Granollers",
+   "provincia": "Barcelona",
+   "lat": 41.608,
+   "lon": 2.2876
+  },
+  {
+   "localidad": "Jerez de la Frontera",
+   "provincia": "Cádiz",
+   "lat": 36.6817,
+   "lon": -6.1377
+  },
+  {
+   "localidad": "L'Olleria",
+   "provincia": "Valencia",
+   "lat": 38.9145,
+   "lon": -0.5536
+  },
+  {
+   "localidad": "La Guancha",
+   "provincia": "Santa Cruz de Tenerife",
+   "lat": 28.3509,
+   "lon": -16.6449
+  },
+  {
+   "localidad": "Leganés",
+   "provincia": "Madrid",
+   "lat": 40.3282,
+   "lon": -3.7653
+  },
+  {
+   "localidad": "Llanes",
+   "provincia": "Asturias",
+   "lat": 43.4211,
+   "lon": -4.7531
+  },
+  {
+   "localidad": "Lourenzá",
+   "provincia": "Lugo",
+   "lat": 43.4596,
+   "lon": -7.2851
+  },
+  {
+   "localidad": "Madrid",
+   "provincia": "Madrid",
+   "lat": 40.4237,
+   "lon": -3.6899
+  },
+  {
+   "localidad": "Manises",
+   "provincia": "Valencia",
+   "lat": 39.493,
+   "lon": -0.4621
+  },
+  {
+   "localidad": "Mazarrón",
+   "provincia": "Murcia",
+   "lat": 37.5984,
+   "lon": -1.3152
+  },
+  {
+   "localidad": "Miguel Esteban",
+   "provincia": "Toledo",
+   "lat": 39.5261,
+   "lon": -3.0762
+  },
+  {
+   "localidad": "Murcia",
+   "provincia": "Murcia",
+   "lat": 37.9348,
+   "lon": -1.1131
+  },
+  {
+   "localidad": "Málaga",
+   "provincia": "Málaga",
+   "lat": 36.7648,
+   "lon": -4.4422
+  },
+  {
+   "localidad": "O Grove",
+   "provincia": "Pontevedra",
+   "lat": 42.4701,
+   "lon": -8.8962
+  },
+  {
+   "localidad": "A Pobra do Caramiñal",
+   "provincia": "A Coruña",
+   "lat": 42.6291,
+   "lon": -8.937
+  },
+  {
+   "localidad": "San Sebastian",
+   "provincia": "Gipuzkoa",
+   "lat": 43.3224,
+   "lon": -1.9839
+  },
+  {
+   "localidad": "Sant Carles de la Ràpita",
+   "provincia": "Tarragona",
+   "lat": 40.6178,
+   "lon": 0.59
+  },
+  {
+   "localidad": "Toledo",
+   "provincia": "Toledo",
+   "lat": 39.8559,
+   "lon": -4.0243
+  }
+ ],
+ "09445": [
+  {
+   "localidad": "Aranda de Duero",
+   "provincia": "Burgos",
+   "lat": 41.6715,
+   "lon": -3.6851
+  },
+  {
+   "localidad": "Berriz",
+   "provincia": "Bizkaia",
+   "lat": 43.169,
+   "lon": -2.5739
+  },
+  {
+   "localidad": "Cádiz",
+   "provincia": "Cádiz",
+   "lat": 36.5297,
+   "lon": -6.2929
+  },
+  {
+   "localidad": "Gijón",
+   "provincia": "Asturias",
+   "lat": 43.5449,
+   "lon": -5.6627
+  },
+  {
+   "localidad": "L'Escala",
+   "provincia": "Girona",
+   "lat": 42.1135,
+   "lon": 3.1387
+  },
+  {
+   "localidad": "Llançà",
+   "provincia": "Girona",
+   "lat": 42.3617,
+   "lon": 3.1512
+  },
+  {
+   "localidad": "Petrer",
+   "provincia": "Alicante",
+   "lat": 38.485,
+   "lon": -0.7704
+  },
+  {
+   "localidad": "Playa Honda",
+   "provincia": "Las Palmas",
+   "lat": 28.9551,
+   "lon": -13.5903
+  }
+ ]
 }
