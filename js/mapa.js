@@ -44,11 +44,13 @@
 
   // premios: [{ clave, nombre, numero, lugares:[{localidad, provincia, administracion, lat, lon}] }]
   let firma = '';
+  let pintadas = 0;
   async function pintar(premios) {
     if (!mapa) return;
     const nueva = JSON.stringify(premios.map((p) => [p.clave, p.lugares]));
     if (nueva === firma) return;
     firma = nueva;
+    const turno = ++pintadas;
     capa.clearLayers();
     marcadores.clear();
     for (const p of premios) {
@@ -56,6 +58,7 @@
       marcadores.set(p.clave, lista);
       for (const l of p.lugares || []) {
         const pos = l.lat && l.lon ? [l.lat, l.lon] : await geocodificar(l);
+        if (turno !== pintadas) return; // ha llegado una versión más nueva mientras se buscaba
         if (!pos) continue;
         const m = L.circleMarker(pos, estilo(false)).addTo(capa);
         const div = document.createElement('div');

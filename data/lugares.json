@@ -1,4 +1,15 @@
 {
-  "46081": ["Madrid", "Jerez de la Frontera (Cádiz)", "Logroño (La Rioja)", "Manises (Valencia)", "Barcelona", "Zaragoza"],
-  "94529": ["Murcia", "Cartagena (Murcia)", "Mazarrón (Murcia)"]
+  "46081": [
+    {"localidad": "Madrid", "lat": 40.4237, "lon": -3.6899},
+    {"localidad": "Jerez de la Frontera", "provincia": "Cádiz", "lat": 36.6817, "lon": -6.1377},
+    {"localidad": "Logroño", "provincia": "La Rioja", "lat": 42.4661, "lon": -2.4397},
+    {"localidad": "Manises", "provincia": "Valencia", "lat": 39.4930, "lon": -0.4621},
+    {"localidad": "Barcelona", "lat": 41.3826, "lon": 2.1771},
+    {"localidad": "Zaragoza", "lat": 41.6916, "lon": -0.9101}
+  ],
+  "94529": [
+    {"localidad": "Murcia", "lat": 37.9348, "lon": -1.1131},
+    {"localidad": "Cartagena", "provincia": "Murcia", "lat": 37.6155, "lon": -0.9875},
+    {"localidad": "Mazarrón", "provincia": "Murcia", "lat": 37.5984, "lon": -1.3152}
+  ]
 }
