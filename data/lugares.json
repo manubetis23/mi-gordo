@@ -288,5 +288,439 @@
    "lat": 28.9551,
    "lon": -13.5903
   }
+ ],
+ "11076": [
+  {
+   "localidad": "Aranda de Duero",
+   "provincia": "Burgos",
+   "lat": 41.6715,
+   "lon": -3.6851
+  },
+  {
+   "localidad": "Cádiz",
+   "provincia": "Cádiz",
+   "lat": 36.5297,
+   "lon": -6.2929
+  },
+  {
+   "localidad": "Málaga",
+   "provincia": "Málaga",
+   "lat": 36.7648,
+   "lon": -4.4422
+  },
+  {
+   "localidad": "Plasencia",
+   "provincia": "Cáceres",
+   "lat": 40.0299,
+   "lon": -6.0902
+  }
+ ],
+ "41078": [
+  {
+   "localidad": "Adra",
+   "provincia": "Almería",
+   "lat": 36.7488,
+   "lon": -3.0204
+  },
+  {
+   "localidad": "Almería",
+   "provincia": "Almería",
+   "lat": 36.8686,
+   "lon": -2.312
+  },
+  {
+   "localidad": "Badajoz",
+   "provincia": "Badajoz",
+   "lat": 38.8782,
+   "lon": -6.9701
+  },
+  {
+   "localidad": "Badalona",
+   "provincia": "Barcelona",
+   "lat": 41.4494,
+   "lon": 2.2483
+  },
+  {
+   "localidad": "Barbate",
+   "provincia": "Cádiz",
+   "lat": 36.1924,
+   "lon": -5.9193
+  },
+  {
+   "localidad": "Barcelona",
+   "provincia": "Barcelona",
+   "lat": 41.3826,
+   "lon": 2.1771
+  },
+  {
+   "localidad": "Benavente",
+   "provincia": "Zamora",
+   "lat": 42.0033,
+   "lon": -5.6739
+  },
+  {
+   "localidad": "Bilbao",
+   "provincia": "Bizkaia",
+   "lat": 43.263,
+   "lon": -2.935
+  },
+  {
+   "localidad": "Calella",
+   "provincia": "Barcelona",
+   "lat": 41.6133,
+   "lon": 2.6576
+  },
+  {
+   "localidad": "Caudete",
+   "provincia": "Albacete",
+   "lat": 38.7063,
+   "lon": -0.9868
+  },
+  {
+   "localidad": "Constantí",
+   "provincia": "Tarragona",
+   "lat": 41.1528,
+   "lon": 1.2152
+  },
+  {
+   "localidad": "Cornellà de Llobregat",
+   "provincia": "Barcelona",
+   "lat": 41.3557,
+   "lon": 2.0706
+  },
+  {
+   "localidad": "A Coruña",
+   "provincia": "A Coruña",
+   "lat": 43.3455,
+   "lon": -8.4139
+  },
+  {
+   "localidad": "Dénia",
+   "provincia": "Alicante",
+   "lat": 38.8408,
+   "lon": 0.1061
+  },
+  {
+   "localidad": "El Vendrell",
+   "provincia": "Tarragona",
+   "lat": 41.22,
+   "lon": 1.5349
+  },
+  {
+   "localidad": "Esplugues de Llobregat",
+   "provincia": "Barcelona",
+   "lat": 41.3778,
+   "lon": 2.0886
+  },
+  {
+   "localidad": "Foz",
+   "provincia": "Lugo",
+   "lat": 43.5826,
+   "lon": -7.3163
+  },
+  {
+   "localidad": "Getafe",
+   "provincia": "Madrid",
+   "lat": 40.3071,
+   "lon": -3.7332
+  },
+  {
+   "localidad": "Gijón",
+   "provincia": "Asturias",
+   "lat": 43.5449,
+   "lon": -5.6627
+  },
+  {
+   "localidad": "Huércal-Overa",
+   "provincia": "Almería",
+   "lat": 37.3896,
+   "lon": -1.9451
+  },
+  {
+   "localidad": "L'Hospitalet de Llobregat",
+   "provincia": "Barcelona",
+   "lat": 41.3595,
+   "lon": 2.0996
+  },
+  {
+   "localidad": "Lugones",
+   "provincia": "Asturias",
+   "lat": 43.4044,
+   "lon": -5.8121
+  },
+  {
+   "localidad": "Madrid",
+   "provincia": "Madrid",
+   "lat": 40.4237,
+   "lon": -3.6899
+  },
+  {
+   "localidad": "Majadahonda",
+   "provincia": "Madrid",
+   "lat": 40.4728,
+   "lon": -3.8724
+  },
+  {
+   "localidad": "Manises",
+   "provincia": "Valencia",
+   "lat": 39.493,
+   "lon": -0.4621
+  },
+  {
+   "localidad": "Medina Sidonia",
+   "provincia": "Cádiz",
+   "lat": 36.4577,
+   "lon": -5.9273
+  },
+  {
+   "localidad": "Molina de Segura",
+   "provincia": "Murcia",
+   "lat": 38.0572,
+   "lon": -1.2095
+  },
+  {
+   "localidad": "Morón de la Frontera",
+   "provincia": "Sevilla",
+   "lat": 37.1215,
+   "lon": -5.456
+  },
+  {
+   "localidad": "Muriedas",
+   "provincia": "Cantabria",
+   "lat": 43.4314,
+   "lon": -3.8584
+  },
+  {
+   "localidad": "Málaga",
+   "provincia": "Málaga",
+   "lat": 36.7648,
+   "lon": -4.4422
+  },
+  {
+   "localidad": "Ourense",
+   "provincia": "Ourense",
+   "lat": 42.3439,
+   "lon": -7.8572
+  },
+  {
+   "localidad": "Plasencia",
+   "provincia": "Cáceres",
+   "lat": 40.0299,
+   "lon": -6.0902
+  },
+  {
+   "localidad": "Pravia",
+   "provincia": "Asturias",
+   "lat": 43.4821,
+   "lon": -6.1492
+  },
+  {
+   "localidad": "La Roda",
+   "provincia": "Albacete",
+   "lat": 39.207,
+   "lon": -2.1582
+  },
+  {
+   "localidad": "Ronda",
+   "provincia": "Málaga",
+   "lat": 36.7421,
+   "lon": -5.1666
+  },
+  {
+   "localidad": "San Esteban de Gormaz",
+   "provincia": "Soria",
+   "lat": 41.5743,
+   "lon": -3.2042
+  },
+  {
+   "localidad": "Sagunto",
+   "provincia": "Valencia",
+   "lat": 39.6793,
+   "lon": -0.2786
+  },
+  {
+   "localidad": "Salamanca",
+   "provincia": "Salamanca",
+   "lat": 40.9652,
+   "lon": -5.664
+  },
+  {
+   "localidad": "Salt",
+   "provincia": "Girona",
+   "lat": 41.9742,
+   "lon": 2.795
+  },
+  {
+   "localidad": "San Pedro del Pinatar",
+   "provincia": "Murcia",
+   "lat": 37.8315,
+   "lon": -0.7855
+  },
+  {
+   "localidad": "Sant Carles de la Ràpita",
+   "provincia": "Tarragona",
+   "lat": 40.6178,
+   "lon": 0.59
+  },
+  {
+   "localidad": "Santa Bàrbara",
+   "provincia": "Tarragona",
+   "lat": 40.7146,
+   "lon": 0.4928
+  },
+  {
+   "localidad": "Santa Cruz de la Zarza",
+   "provincia": "Toledo",
+   "lat": 39.9813,
+   "lon": -3.1886
+  },
+  {
+   "localidad": "Santa Pola",
+   "provincia": "Alicante",
+   "lat": 38.1924,
+   "lon": -0.5555
+  },
+  {
+   "localidad": "Santander",
+   "provincia": "Cantabria",
+   "lat": 43.4619,
+   "lon": -3.81
+  },
+  {
+   "localidad": "Santurtzi",
+   "provincia": "Bizkaia",
+   "lat": 43.3288,
+   "lon": -3.0319
+  },
+  {
+   "localidad": "Socuéllamos",
+   "provincia": "Ciudad Real",
+   "lat": 39.2834,
+   "lon": -2.7905
+  },
+  {
+   "localidad": "Soria",
+   "provincia": "Soria",
+   "lat": 41.7634,
+   "lon": -2.4642
+  },
+  {
+   "localidad": "Sort",
+   "provincia": "Lleida",
+   "lat": 42.4115,
+   "lon": 1.1298
+  },
+  {
+   "localidad": "Tejina",
+   "provincia": "Santa Cruz de Tenerife",
+   "lat": 28.5333,
+   "lon": -16.3636
+  },
+  {
+   "localidad": "Toledo",
+   "provincia": "Toledo",
+   "lat": 39.8559,
+   "lon": -4.0243
+  },
+  {
+   "localidad": "Valdemoro",
+   "provincia": "Madrid",
+   "lat": 40.1902,
+   "lon": -3.6774
+  },
+  {
+   "localidad": "Valdepeñas",
+   "provincia": "Ciudad Real",
+   "lat": 38.7595,
+   "lon": -3.3847
+  },
+  {
+   "localidad": "Valladolid",
+   "provincia": "Valladolid",
+   "lat": 41.62,
+   "lon": -4.726
+  },
+  {
+   "localidad": "Vigo",
+   "provincia": "Pontevedra",
+   "lat": 42.1986,
+   "lon": -8.728
+  },
+  {
+   "localidad": "Zaragoza",
+   "provincia": "Zaragoza",
+   "lat": 41.6916,
+   "lon": -0.9101
+  }
+ ],
+ "83256": [
+  {
+   "localidad": "Alfara del Patriarca",
+   "provincia": "Valencia",
+   "lat": 39.5441,
+   "lon": -0.3857
+  },
+  {
+   "localidad": "A Coruña",
+   "provincia": "A Coruña",
+   "lat": 43.3455,
+   "lon": -8.4139
+  },
+  {
+   "localidad": "El Puerto de Santa María",
+   "provincia": "Cádiz",
+   "lat": 36.6004,
+   "lon": -6.2253
+  },
+  {
+   "localidad": "Elche",
+   "provincia": "Alicante",
+   "lat": 38.2653,
+   "lon": -0.6988
+  },
+  {
+   "localidad": "Madrid",
+   "provincia": "Madrid",
+   "lat": 40.4237,
+   "lon": -3.6899
+  },
+  {
+   "localidad": "Murcia",
+   "provincia": "Murcia",
+   "lat": 37.9348,
+   "lon": -1.1131
+  },
+  {
+   "localidad": "Orihuela",
+   "provincia": "Alicante",
+   "lat": 38.0276,
+   "lon": -0.9131
+  },
+  {
+   "localidad": "Santoña",
+   "provincia": "Cantabria",
+   "lat": 43.4449,
+   "lon": -3.4554
+  },
+  {
+   "localidad": "Toledo",
+   "provincia": "Toledo",
+   "lat": 39.8559,
+   "lon": -4.0243
+  }
+ ],
+ "42599": [
+  {
+   "localidad": "Cuenca",
+   "provincia": "Cuenca",
+   "lat": 40.0661,
+   "lon": -2.1314
+  },
+  {
+   "localidad": "Talavera de la Reina",
+   "provincia": "Toledo",
+   "lat": 39.9522,
+   "lon": -4.8902
+  }
  ]
 }
