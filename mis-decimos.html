@@ -1118,18 +1118,24 @@ summary { cursor: pointer; padding: 4px 0; }
     finally { clearTimeout(t); }
   };
   const valido = (d) => d && Array.isArray(d.pedrea) && typeof d.total === 'number';
+  // El archivo puede tener nuestro formato o el texto oficial pegado tal cual desde la web de Loterías.
+  const leerTexto = (t) => {
+    const i = t.indexOf('{');
+    const d = JSON.parse(t.slice(i, t.lastIndexOf('}') + 1));
+    return d.compruebe ? parseOficial(d) : d;
+  };
 
   async function intentarDirecto() {
     // 1) API de GitHub: siempre al día (60 consultas por hora y persona, de sobra a 1 por minuto)
     try {
       const r = await conTiempo(`https://api.github.com/repos/${REPO}/contents/data/resultados.json?ref=main`, { headers: { Accept: 'application/vnd.github.raw+json' } });
-      if (r.ok) { const d = await r.json(); if (valido(d)) return d; }
+      if (r.ok) { const d = leerTexto(await r.text()); if (valido(d)) return d; }
     } catch {}
     // 2) El archivo publicado junto a la web (GitHub Pages puede tardar unos minutos más)
     if (location.protocol.startsWith('http')) {
       try {
         const r = await conTiempo('data/resultados.json?_=' + Date.now());
-        if (r.ok) { const d = await r.json(); if (valido(d)) return d; }
+        if (r.ok) { const d = leerTexto(await r.text()); if (valido(d)) return d; }
       } catch {}
     }
     // 3) La lista oficial directamente (solo si el navegador lo permite)
