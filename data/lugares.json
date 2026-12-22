@@ -722,5 +722,85 @@
    "lat": 39.9522,
    "lon": -4.8902
   }
+ ],
+ "63042": [
+  {
+   "localidad": "Alaquàs",
+   "provincia": "Valencia",
+   "lat": 39.4573,
+   "lon": -0.461
+  },
+  {
+   "localidad": "Dúrcal",
+   "provincia": "Granada",
+   "lat": 36.9879,
+   "lon": -3.5664
+  },
+  {
+   "localidad": "Getafe",
+   "provincia": "Madrid",
+   "lat": 40.3071,
+   "lon": -3.7332
+  },
+  {
+   "localidad": "Las Lagunas",
+   "provincia": "Málaga",
+   "lat": 36.5446,
+   "lon": -4.6397
+  },
+  {
+   "localidad": "Lorca",
+   "provincia": "Murcia",
+   "lat": 37.6952,
+   "lon": -1.7723
+  },
+  {
+   "localidad": "Los Corrales de Buelna",
+   "provincia": "Cantabria",
+   "lat": 43.262,
+   "lon": -4.0668
+  },
+  {
+   "localidad": "Madrid",
+   "provincia": "Madrid",
+   "lat": 40.4237,
+   "lon": -3.6899
+  },
+  {
+   "localidad": "Móstoles",
+   "provincia": "Madrid",
+   "lat": 40.3239,
+   "lon": -3.8649
+  },
+  {
+   "localidad": "Nava",
+   "provincia": "Asturias",
+   "lat": 43.3465,
+   "lon": -5.4819
+  },
+  {
+   "localidad": "Ourense",
+   "provincia": "Ourense",
+   "lat": 42.3439,
+   "lon": -7.8572
+  },
+  {
+   "localidad": "La Roda",
+   "provincia": "Albacete",
+   "lat": 39.207,
+   "lon": -2.1582
+  },
+  {
+   "localidad": "Sedaví",
+   "provincia": "Valencia",
+   "lat": 39.4247,
+   "lon": -0.3835
+  },
+  {
+   "localidad": "Xinzo de Limia",
+   "provincia": "Ourense",
+   "lat": 42.0357,
+   "lon": -7.7392
+  }
  ]
 }
