@@ -809,6 +809,8 @@ summary { cursor: pointer; padding: 4px 0; }
 .aviso { margin: 6px 0 0; font-size: .88rem; color: var(--verde); }
 .tabla td.lugar { cursor: text; text-decoration: underline dotted; text-underline-offset: 3px; }
 
+.nuevo-dato .resumen .tarjeta.destacada, .nuevo-dato #estado { animation: brillo 2s ease-out; }
+
 </style>
 </head>
 <body>
@@ -1125,12 +1127,17 @@ summary { cursor: pointer; padding: 4px 0; }
     return d.compruebe ? parseOficial(d) : d;
   };
 
+  let pausaApi = 0;
   async function intentarDirecto() {
-    // 1) API de GitHub: siempre al día (60 consultas por hora y persona, de sobra a 1 por minuto)
-    try {
-      const r = await conTiempo(`https://api.github.com/repos/${REPO}/contents/data/resultados.json?ref=main`, { headers: { Accept: 'application/vnd.github.raw+json' } });
-      if (r.ok) { const d = leerTexto(await r.text()); if (valido(d)) return d; }
-    } catch {}
+    // 1) API de GitHub: al día al momento. Permite 60 consultas por hora por conexión (una casa entera
+    //    comparte conexión), así que si se agota se usa el archivo de la web durante 10 minutos.
+    if (Date.now() > pausaApi) {
+      try {
+        const r = await conTiempo(`https://api.github.com/repos/${REPO}/contents/data/resultados.json?ref=main&_=${Date.now()}`, { headers: { Accept: 'application/vnd.github.raw+json' } });
+        if (r.ok) { const d = leerTexto(await r.text()); if (valido(d)) return d; }
+        else if (r.status === 403 || r.status === 429) pausaApi = Date.now() + 10 * 60000;
+      } catch {}
+    }
     // 2) El archivo publicado junto a la web (GitHub Pages puede tardar unos minutos más)
     if (location.protocol.startsWith('http')) {
       try {
@@ -1574,20 +1581,40 @@ summary { cursor: pointer; padding: 4px 0; }
     pintarPremios();
   }, true);
 
+  let ultimaComprobacion = 0, enCurso = false;
   async function actualizar() {
-    const r = await window.Fuente.intentarDirecto();
-    if (r && (!directo || r.total !== directo.total || (r.hora && r.hora !== directo.hora))) aplicarOficial(r, 'automáticamente');
-    $('#act-estado').textContent = r
-      ? 'Se actualiza sola cada minuto con la lista oficial. No tienes que hacer nada.'
-      : 'Tu navegador no deja a este archivo leer la lista oficial solo, así que actualízala en 3 toques:';
-    $('#actualizar').classList.toggle('auto', !!r);
-    pintarEstado();
-    $('#actualizado').textContent = 'Última comprobación: ' + new Date().toLocaleTimeString('es-ES');
-    clearTimeout(temporizador);
-    temporizador = setTimeout(actualizar, 60000);
+    if (enCurso) return;
+    enCurso = true;
+    try {
+      const r = await window.Fuente.intentarDirecto();
+      if (r && (!directo || r.total !== directo.total || (r.hora && r.hora !== directo.hora))) {
+        aplicarOficial(r, 'automáticamente');
+        document.body.classList.remove('nuevo-dato'); void document.body.offsetWidth; document.body.classList.add('nuevo-dato');
+      }
+      $('#act-estado').textContent = r
+        ? 'Se actualiza sola cada 30 segundos. No tienes que recargar.'
+        : 'Ahora mismo no llegan datos automáticos. Puedes actualizar en 3 toques:';
+      $('#actualizar').classList.toggle('auto', !!r);
+      if (r) ultimaComprobacion = Date.now();
+      pintarEstado();
+    } finally {
+      enCurso = false;
+      clearTimeout(temporizador);
+      temporizador = setTimeout(actualizar, 30000);
+    }
   }
   let temporizador;
+  // Al volver a la pestaña (móvil en segundo plano, ordenador que despierta, vuelve la conexión) se comprueba al momento.
   document.addEventListener('visibilitychange', () => { if (!document.hidden) actualizar(); });
+  window.addEventListener('focus', actualizar);
+  window.addEventListener('online', actualizar);
+  window.addEventListener('pageshow', (e) => { if (e.persisted) actualizar(); });
+  setInterval(() => {
+    if (!ultimaComprobacion) return;
+    const s = Math.round((Date.now() - ultimaComprobacion) / 1000);
+    $('#actualizado').textContent = 'Comprobado hace ' + (s < 60 ? s + ' s' : Math.round(s / 60) + ' min');
+    if (Date.now() - ultimaComprobacion > 90000 && !document.hidden) actualizar(); // por si el navegador durmió el temporizador
+  }, 5000);
 
   // ---------- Arranque ----------
   window.Mapa.iniciar('mapa');

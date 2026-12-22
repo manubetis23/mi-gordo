@@ -59,12 +59,17 @@
     return d.compruebe ? parseOficial(d) : d;
   };
 
+  let pausaApi = 0;
   async function intentarDirecto() {
-    // 1) API de GitHub: siempre al día (60 consultas por hora y persona, de sobra a 1 por minuto)
-    try {
-      const r = await conTiempo(`https://api.github.com/repos/${REPO}/contents/data/resultados.json?ref=main`, { headers: { Accept: 'application/vnd.github.raw+json' } });
-      if (r.ok) { const d = leerTexto(await r.text()); if (valido(d)) return d; }
-    } catch {}
+    // 1) API de GitHub: al día al momento. Permite 60 consultas por hora por conexión (una casa entera
+    //    comparte conexión), así que si se agota se usa el archivo de la web durante 10 minutos.
+    if (Date.now() > pausaApi) {
+      try {
+        const r = await conTiempo(`https://api.github.com/repos/${REPO}/contents/data/resultados.json?ref=main&_=${Date.now()}`, { headers: { Accept: 'application/vnd.github.raw+json' } });
+        if (r.ok) { const d = leerTexto(await r.text()); if (valido(d)) return d; }
+        else if (r.status === 403 || r.status === 429) pausaApi = Date.now() + 10 * 60000;
+      } catch {}
+    }
     // 2) El archivo publicado junto a la web (GitHub Pages puede tardar unos minutos más)
     if (location.protocol.startsWith('http')) {
       try {

@@ -327,20 +327,40 @@
     pintarPremios();
   }, true);
 
+  let ultimaComprobacion = 0, enCurso = false;
   async function actualizar() {
-    const r = await window.Fuente.intentarDirecto();
-    if (r && (!directo || r.total !== directo.total || (r.hora && r.hora !== directo.hora))) aplicarOficial(r, 'automáticamente');
-    $('#act-estado').textContent = r
-      ? 'Se actualiza sola cada minuto con la lista oficial. No tienes que hacer nada.'
-      : 'Tu navegador no deja a este archivo leer la lista oficial solo, así que actualízala en 3 toques:';
-    $('#actualizar').classList.toggle('auto', !!r);
-    pintarEstado();
-    $('#actualizado').textContent = 'Última comprobación: ' + new Date().toLocaleTimeString('es-ES');
-    clearTimeout(temporizador);
-    temporizador = setTimeout(actualizar, 60000);
+    if (enCurso) return;
+    enCurso = true;
+    try {
+      const r = await window.Fuente.intentarDirecto();
+      if (r && (!directo || r.total !== directo.total || (r.hora && r.hora !== directo.hora))) {
+        aplicarOficial(r, 'automáticamente');
+        document.body.classList.remove('nuevo-dato'); void document.body.offsetWidth; document.body.classList.add('nuevo-dato');
+      }
+      $('#act-estado').textContent = r
+        ? 'Se actualiza sola cada 30 segundos. No tienes que recargar.'
+        : 'Ahora mismo no llegan datos automáticos. Puedes actualizar en 3 toques:';
+      $('#actualizar').classList.toggle('auto', !!r);
+      if (r) ultimaComprobacion = Date.now();
+      pintarEstado();
+    } finally {
+      enCurso = false;
+      clearTimeout(temporizador);
+      temporizador = setTimeout(actualizar, 30000);
+    }
   }
   let temporizador;
+  // Al volver a la pestaña (móvil en segundo plano, ordenador que despierta, vuelve la conexión) se comprueba al momento.
   document.addEventListener('visibilitychange', () => { if (!document.hidden) actualizar(); });
+  window.addEventListener('focus', actualizar);
+  window.addEventListener('online', actualizar);
+  window.addEventListener('pageshow', (e) => { if (e.persisted) actualizar(); });
+  setInterval(() => {
+    if (!ultimaComprobacion) return;
+    const s = Math.round((Date.now() - ultimaComprobacion) / 1000);
+    $('#actualizado').textContent = 'Comprobado hace ' + (s < 60 ? s + ' s' : Math.round(s / 60) + ' min');
+    if (Date.now() - ultimaComprobacion > 90000 && !document.hidden) actualizar(); // por si el navegador durmió el temporizador
+  }, 5000);
 
   // ---------- Arranque ----------
   window.Mapa.iniciar('mapa');

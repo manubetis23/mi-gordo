@@ -136,3 +136,5 @@ summary { cursor: pointer; padding: 4px 0; }
 .actualizar.auto .pasos, .actualizar.auto textarea { display: none; }
 .aviso { margin: 6px 0 0; font-size: .88rem; color: var(--verde); }
 .tabla td.lugar { cursor: text; text-decoration: underline dotted; text-underline-offset: 3px; }
+
+.nuevo-dato .resumen .tarjeta.destacada, .nuevo-dato #estado { animation: brillo 2s ease-out; }
